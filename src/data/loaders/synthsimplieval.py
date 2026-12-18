@@ -11,7 +11,7 @@ by four Llama 3 models (1B/3B/8B/70B):
 1. A **1040-pair, LLM-as-a-jury-rated** pool (all 260 sentences x 4 models), scored by a
    panel of seven LLMs and normalised to 0-1. This is the pool the mission brief describes
    as "environ 1040 simplifications notees". It is not human-judged: it fails
-   ``PRODUIT.md``'s locked non-objectif "Pas de LLM-as-judge, ni en baseline ni en
+   `the v2 product brief`'s locked non-objectif "Pas de LLM-as-judge, ni en baseline ni en
    professeur", so even if it were downloadable it would not qualify as v2 training
    material.
 2. An **80-pair, human-judged** pilot (20 of the 260 sentences, 10 from each source, x 4
@@ -50,7 +50,7 @@ _MESSAGE = (
     "as of 2026-09-19), the arXiv:2504.09394 e-print source tarball (LaTeX and figures only), "
     "and the paper text (aggregate statistics only, no per-pair scores). The one pool "
     "described in the mission brief (~1040 pairs, 0-1 normalised) is LLM-as-a-jury-rated, "
-    "not human-judged, and would also violate PRODUIT.md's 'Pas de LLM-as-judge' "
+    "not human-judged, and would also violate the v2 product brief's 'Pas de LLM-as-judge' "
     "non-objectif even if it were retrievable. See RAPPORT.md."
 )
 

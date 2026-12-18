@@ -8,7 +8,7 @@ Three mapping families, in decreasing order of trustworthiness:
 
 1. :class:`AnchorMap` - fitted on pairs that two corpora genuinely share. This is the only
    family that observes how the two annotation protocols actually relate. Hypothesis H3 of
-   ``PRODUIT.md`` bets that the 60 sentences shared between SimpEval2022 and
+   `the v2 product brief` bets that the 60 sentences shared between SimpEval2022 and
    SynthSimpliEval are enough of an anchor.
 2. :class:`QuantileMap` - matches the source distribution onto the reference distribution.
    It assumes both corpora sample systems of comparable quality, which is usually false.
@@ -18,7 +18,7 @@ Three mapping families, in decreasing order of trustworthiness:
    annotation protocol ever published. It is the fallback of last resort.
 
 Whichever is used is recorded per corpus in the :class:`HarmonisationReport`, because
-hypothesis H2 of ``PRODUIT.md`` can only be tested if the mapping is explicit.
+hypothesis H2 of `the v2 product brief` can only be tested if the mapping is explicit.
 """
 
 from __future__ import annotations

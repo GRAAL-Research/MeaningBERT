@@ -1,6 +1,6 @@
 """Audit the checkpoint sweep for the three calibration failures behind hypothesis H1.
 
-See ``PRODUIT.md``. The sweep reports Pearson around 0.79 with an RMSE of 35 to 54 on a
+See `the v2 product brief`. The sweep reports Pearson around 0.79 with an RMSE of 35 to 54 on a
 0-100 scale and an ``Identical =100%`` ratio of exactly zero. This script decides whether
 that comes from the data, the model, or the output layer.
 

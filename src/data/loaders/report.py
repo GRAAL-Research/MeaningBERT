@@ -38,7 +38,7 @@ SOURCE_URLS: dict[str, str] = {
     "nan_nli": "https://huggingface.co/datasets/joey234/nan-nli",
 }
 
-#: Answers H4 of PRODUIT.md per corpus: may the merged corpus ship the rows, or only the
+#: Answers H4 of the v2 product brief per corpus: may the merged corpus ship the rows, or only the
 #: loader? ``False`` wherever the upstream licence is unstated or unread, which is the
 #: conservative reading and costs nothing here: the v3 merge goes out under the strictest
 #: licence of its inputs regardless.

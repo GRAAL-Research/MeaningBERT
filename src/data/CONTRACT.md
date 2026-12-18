@@ -11,7 +11,7 @@ corpus source, plus `scale` qui identifie cette echelle. Le mapping vers l'echel
 tous les loaders sont livres.
 
 Raison : quatre loaders ecrits en parallele produiraient quatre mappings implicites
-incompatibles, et personne ne pourrait plus mesurer H2 (voir PRODUIT.md).
+incompatibles, et personne ne pourrait plus mesurer H2 (voir the v2 product brief).
 
 ## Schema
 
@@ -108,7 +108,7 @@ Chaque loader livre aussi `src/data/loaders/<corpus>.report.json` :
 }
 ```
 
-`license_allows_redistribution` est la reponse a H4 du PRODUIT.md. Si elle est `false`,
+`license_allows_redistribution` est la reponse a H4 du the v2 product brief. Si elle est `false`,
 CSMD v2 ne peut distribuer que le loader, pas les lignes.
 
 ## Deduplication

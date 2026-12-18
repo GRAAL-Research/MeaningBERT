@@ -47,7 +47,7 @@ position et d'echelle, donc de calibration.
 | deberta-v3-small | 50,68 | 23,07 | 54,5 % |
 
 Les quatre checkpoints convergent vers **le meme plancher, 22,1 a 23,1**. C'est la
-confirmation quantitative de la premisse de `PRODUIT.md` : le backbone n'est pas le
+confirmation quantitative de la premisse de the v2 product brief : le backbone n'est pas le
 goulot. Un recalibrage affine ajuste sur le dev fait passer le meilleur modele de 37,10
 a 22,12 sans une ligne de donnee supplementaire et sans reentrainement.
 
@@ -94,7 +94,7 @@ Avec `sigma_y = 37,01`, le RMSE minimal atteignable ne depend que du Pearson.
 | **15** | **0,914** |
 | 12 | 0,946 |
 
-La cible de `PRODUIT.md` est RMSE < 15. La calibration seule amene a 22,1. **Le reste du
+La cible de the v2 product brief est RMSE < 15. La calibration seule amene a 22,1. **Le reste du
 chemin exige de passer le Pearson de 0,80 a 0,914**, et c'est exactement ce que
 l'expansion de corpus doit produire. La v2 a maintenant un critere de succes falsifiable
 qui ne depend pas d'un seuil arbitraire.

@@ -38,6 +38,6 @@ Meilleure configuration au sens de l'objectif
 ------------------------------------------------------------------------
   deberta-v3-large / c_full
   Pearson 0.829   identiques>95 98.1 %   non reliees<5 100.0 %   RMSE 19.99
-  cible PRODUIT.md : Pearson >= 0,914, RMSE < 15
+  cible the v2 product brief : Pearson >= 0,914, RMSE < 15
   plancher de RMSE a cette correlation : 20.71
 ```
