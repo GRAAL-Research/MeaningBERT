@@ -1,0 +1,72 @@
+% Genere par src/figures_generator/analyse_v3.py. Ne pas editer a la main.
+% Palette Okabe-Ito, validee : bande de clarte, plancher de chroma, separation
+% daltonienne, plancher de vision normale et contraste sur fond clair. La forme
+% du marqueur double la couleur, pour que l'identite ne repose jamais sur elle
+% seule, et la legende de figure nomme les deux conditions dans leur teinte.
+\definecolor{condraw}{HTML}{0072B2}
+\definecolor{condaug}{HTML}{D55E00}
+\begin{figure*}[t]
+\centering
+% Aucun style nomme : un style declare par \tikzset vit sous /tikz/, et
+% \addplot resout ses options sous /pgfplots/. Selon la version, le repli
+% n'a pas lieu, la cle est inconnue et le chemin avorte. Les options sont
+% donc ecrites en clair dans chaque \addplot.
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=0.6cm, y descriptions at=edge left},
+  width=0.365\textwidth, height=5.0cm,
+  scale only axis,
+  % Tufte : pas de cadre, une seule ligne d'axe, aucune regle verticale. Les
+  % graduations suffisent a situer un point, et la grille entrait en competition
+  % avec les marques qu'elle devait aider a lire.
+  axis line style={draw=black!45, line width=0.3pt},
+  % L'axe y ne porte pas de ligne, mais il porte les noms d'encodeurs : les
+  % supprimer avec la ligne laisse sept rangees de points que rien n'identifie.
+  axis x line*=bottom, axis y line*=left,
+  y axis line style={draw=none},
+  xmajorgrids=false, ymajorgrids=false,
+  tick align=outside, ytick style={draw=none},
+  tick label style={font=\small}, title style={font=\small, yshift=-2pt},
+  ymin=-0.7, ymax=6.7, ytick={0,1,2,3,4,5,6},
+  yticklabels={\texttt{BERT-base}, \texttt{RoBERTa-base\textsubscript{STS-B}}, \texttt{DeBERTa-v3-base}, \texttt{DeBERTa-v3-base\textsubscript{NLI}}, \texttt{RoBERTa-large\textsubscript{MNLI}}, \texttt{DeBERTa-v3-large}, \texttt{DeBERTa-v3-large\textsubscript{NLI}}}, yticklabel style={font=\small},
+  every axis plot/.append style={line width=0.7pt},
+]
+\nextgroupplot[title={Macro-F$_1$ (\%)}, xmin=76, xmax=93]
+\draw[condraw, line width=0.7pt] (axis cs:77.34,-0.19) -- (axis cs:78.10,-0.19);
+\draw[condraw, line width=0.7pt] (axis cs:85.77,0.81) -- (axis cs:86.06,0.81);
+\draw[condraw, line width=0.7pt] (axis cs:88.18,1.81) -- (axis cs:89.44,1.81);
+\draw[condraw, line width=0.7pt] (axis cs:89.33,2.81) -- (axis cs:89.64,2.81);
+\draw[condraw, line width=0.7pt] (axis cs:89.41,3.81) -- (axis cs:89.62,3.81);
+\draw[condraw, line width=0.7pt] (axis cs:90.81,4.81) -- (axis cs:91.01,4.81);
+\draw[condraw, line width=0.7pt] (axis cs:90.95,5.81) -- (axis cs:91.24,5.81);
+\addplot[only marks, mark=*, mark size=2.2pt, color=condraw, mark options={draw=condraw, fill=condraw}] coordinates {(77.72,-0.19) (85.91,0.81) (88.81,1.81) (89.48,2.81) (89.52,3.81) (90.91,4.81) (91.10,5.81)};
+\draw[condaug, line width=0.7pt] (axis cs:78.18,0.19) -- (axis cs:78.71,0.19);
+\draw[condaug, line width=0.7pt] (axis cs:86.09,1.19) -- (axis cs:86.36,1.19);
+\draw[condaug, line width=0.7pt] (axis cs:88.38,2.19) -- (axis cs:89.09,2.19);
+\draw[condaug, line width=0.7pt] (axis cs:89.39,3.19) -- (axis cs:89.73,3.19);
+\draw[condaug, line width=0.7pt] (axis cs:89.60,4.19) -- (axis cs:89.81,4.19);
+\draw[condaug, line width=0.7pt] (axis cs:90.26,5.19) -- (axis cs:91.13,5.19);
+\draw[condaug, line width=0.7pt] (axis cs:90.67,6.19) -- (axis cs:91.29,6.19);
+\addplot[only marks, mark=square*, mark size=2.1pt, color=condaug, mark options={draw=condaug, fill=condaug}] coordinates {(78.45,0.19) (86.22,1.19) (88.73,2.19) (89.56,3.19) (89.70,4.19) (90.70,5.19) (90.98,6.19)};
+\nextgroupplot[title={Sanity suites (\%)}, xmin=77, xmax=101]
+\draw[condraw, line width=0.7pt] (axis cs:78.73,-0.19) -- (axis cs:80.02,-0.19);
+\draw[condraw, line width=0.7pt] (axis cs:78.33,0.81) -- (axis cs:79.01,0.81);
+\draw[condraw, line width=0.7pt] (axis cs:84.57,1.81) -- (axis cs:88.06,1.81);
+\draw[condraw, line width=0.7pt] (axis cs:87.09,2.81) -- (axis cs:87.83,2.81);
+\draw[condraw, line width=0.7pt] (axis cs:83.52,3.81) -- (axis cs:85.66,3.81);
+\draw[condraw, line width=0.7pt] (axis cs:88.48,4.81) -- (axis cs:89.31,4.81);
+\draw[condraw, line width=0.7pt] (axis cs:89.89,5.81) -- (axis cs:90.82,5.81);
+\addplot[only marks, mark=*, mark size=2.2pt, color=condraw, mark options={draw=condraw, fill=condraw}] coordinates {(79.38,-0.19) (78.67,0.81) (86.32,1.81) (87.46,2.81) (84.59,3.81) (88.89,4.81) (90.35,5.81)};
+\draw[condaug, line width=0.7pt] (axis cs:98.21,0.19) -- (axis cs:98.41,0.19);
+\draw[condaug, line width=0.7pt] (axis cs:98.57,1.19) -- (axis cs:98.74,1.19);
+\draw[condaug, line width=0.7pt] (axis cs:98.47,2.19) -- (axis cs:98.73,2.19);
+\draw[condaug, line width=0.7pt] (axis cs:98.66,3.19) -- (axis cs:98.81,3.19);
+\draw[condaug, line width=0.7pt] (axis cs:98.62,4.19) -- (axis cs:98.77,4.19);
+\draw[condaug, line width=0.7pt] (axis cs:98.30,5.19) -- (axis cs:99.10,5.19);
+\draw[condaug, line width=0.7pt] (axis cs:98.72,6.19) -- (axis cs:98.79,6.19);
+\addplot[only marks, mark=square*, mark size=2.1pt, color=condaug, mark options={draw=condaug, fill=condaug}] coordinates {(98.31,0.19) (98.65,1.19) (98.60,2.19) (98.74,3.19) (98.69,4.19) (98.70,5.19) (98.76,6.19)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Macro-F$_1$ (left) and sanity-suite accuracy (right) per encoder. \textcolor{condraw}{\textbf{\textsc{raw}}} and \textcolor{condaug}{\textbf{\textsc{aug}}}: mean over ten random seeds, bars one standard deviation.}
+\label{fig:augmentation}
+\end{figure*}

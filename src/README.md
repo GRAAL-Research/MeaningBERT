@@ -1,48 +1,36 @@
-# Article Code Base
+# Code map
 
-Here is our refactored code base to reproduce
-our [article](https://www.frontiersin.org/articles/10.3389/frai.2023.1223924/full) results.
+The code serves three generations of MeaningBERT. The [top-level README](../README.md) says which paper and which
+artifacts belong to which one. Every command runs from the repository root with `PYTHONPATH=src`.
 
-## To Reproduce our Article Results
+| Folder | Role | Generation |
+|---|---|---|
+| `data/` | Loaders for each corpus (`loaders/`), merge, harmonisation, stratified splits, augmentation; `build_polarity_corpus.py` and `build_lexical_augmentation.py` build the polarity corpus | v2, v3 |
+| `training/` | `few_shot_training.py` (v1 and v2 magnitude head), `train_polarity.py` (v3 polarity head), launchers and grid planners (`run_*.sh`, `plan_polarity_grid.py`) | v1, v2, v3 |
+| `diagnostics/` | Measurements: sanity suites, symmetry, leakage and calibration audits (v2); `composition.py`, `minimal_pairs.py`, `cross_task.py`, `dissociation.py`, `signed_on_simplification.py` (v3) | v2, v3 |
+| `figures_generator/` | Turns result files into the tables and figures of the papers: `analyse_v3.py`, `figures_composition.py`, `matched_retention.py`, `minimal_pairs_table.py` (v3) | v1, v2, v3 |
+| `meaningbert/` | `MeaningBERTScorer`, the scorer that reads the output head of a checkpoint and always returns 0 to 100 | v2 |
 
-The `src` directory is public to make our results more reproducible. One can reproduce our results by
-using the codebase. It was coded in Python 3.11. To reproduce the results, you can
-use `python few_shot_training.py --data_augmentation=True`.
+## Reproduce the 2023 article (v1)
 
-Note that this codebase is different from the one used for our article. In our article, we create ten different
-train/dev/test splits using a different seed each time, and we also create, on run-time, data augmentation generation
-using the seed. Thus, we use the publicly available dataset with the seed `42` in this version. Thus, the sweeps
-will have a lower impact on results since they will only alter the model initialization, not the dataset splits.
-We can grant access to this code base. It was more complex to release this code version, and the execution was
-highly long since we generated many data augmentation examples as per our article procedure.
+The codebase is a refactoring of the one used for the
+[article](https://www.frontiersin.org/articles/10.3389/frai.2023.1223924/full), so the numbers differ slightly. The
+article draws ten train/dev/test splits, one per seed, and generates the data augmentation at run time from that seed.
+This version uses the public dataset with seed `42`, so a sweep only changes the model initialisation. Run
+`python src/training/few_shot_training.py --data_augmentation=True`. Install the dependencies with
+`pip install -e ".[training]"`.
 
-### Installation
+### Install LENS
 
-You can install most of the code dependencies using `pip install -e ".[training]"` from the project root.
-However, some dependencies are difficult to install using a standard setup.
+LENS needs a modified version that fixes the broken PyPI build between sentence-transformers (torch version),
+sentencepiece and Pandas: `pip install git+https://github.com/davebulaval/LENS`. The coverage-model weights are in the
+[dependencies release](https://github.com/GRAAL-Research/MeaningBERT/releases/tag/dependencies_model_release).
 
-#### Install LENS
+### Install QuestEval
 
-To install LENS, one needs to install a modified version of the LENS codebase that fixes PyPi's broken build between
-sentence-transformers (torch version), sentencepiece and Pandas. To install a working LENS version, use
-`pip install git+https://github.com/davebulaval/LENS`. You also need to download the weights of the coverage model.
-Weights are available [here](https://github.com/GRAAL-Research/MeaningBERT/releases/tag/dependencies_model_release).
+QuestEval needs a modified version that fixes the broken build with SpaCy:
+`pip install git+https://github.com/davebulaval/QuestEval`, with the same weights as above.
 
-#### Install QuestEVal
+### Install BLEURT
 
-To install QuestEval, one needs to install a modified version of the QuestEval codebase that fixes PyPi broken build
-with SpaCy. To install a working LENS version, use `pip install git+https://github.com/davebulaval/QuestEval`. You also
-need to download the weights of the coverage model. Weights are available
-[here](https://github.com/GRAAL-Research/MeaningBERT/releases/tag/dependencies_model_release).
-
-#### Install BLEURT
-
-To install a working BLEURT version, use `pip install git+https://github.com/google-research/bleurt`.
-
-## Execution
-
-To execute all our experimentation, run the sweeps files using a terminal (e.g. `./sweep_data_augmentation.sh`) after
-setting Wandb to log all the experimentation. Then, after all the sweeps are complete, run
-the `figures_generator/generates_results_tables.py` to create all our LaTeX tables.
-
-
+`pip install git+https://github.com/google-research/bleurt`.

@@ -1,0 +1,243 @@
+[
+  {
+    "name": "tals/vitaminc",
+    "config": "default",
+    "configs": [
+      "default"
+    ],
+    "ok": true,
+    "rows": {
+      "train": 370653,
+      "validation": 63054,
+      "test": 55197
+    },
+    "columns": [
+      "FEVER_id",
+      "big_bench_canary",
+      "case_id",
+      "claim",
+      "evidence",
+      "label",
+      "page",
+      "revision_type",
+      "unique_id",
+      "wiki_revision_id"
+    ],
+    "licence": "non declaree",
+    "label_field": "label",
+    "label_space": "Value('string')",
+    "why": "450k contrastive claim-evidence pairs; the largest minimal-pair corpus there is"
+  },
+  {
+    "name": "nikitam/ACES",
+    "config": "ACES",
+    "configs": [
+      "ACES",
+      "Span-ACES"
+    ],
+    "ok": true,
+    "rows": {
+      "train": 36476
+    },
+    "columns": [
+      "good-translation",
+      "incorrect-translation",
+      "langpair",
+      "phenomena",
+      "reference",
+      "source"
+    ],
+    "licence": "non declaree",
+    "label_field": null,
+    "why": "36k examples over 68 phenomena: negation, antonyms, numbers, entities, argument order"
+  },
+  {
+    "name": "google-research-datasets/paws",
+    "config": "labeled_final",
+    "ok": true,
+    "rows": {
+      "train": 49401,
+      "test": 8000,
+      "validation": 8000
+    },
+    "columns": [
+      "id",
+      "label",
+      "sentence1",
+      "sentence2"
+    ],
+    "licence": "non declaree",
+    "label_field": "label",
+    "label_space": [
+      "0",
+      "1"
+    ],
+    "why": "108k pairs with high lexical overlap that are NOT paraphrases"
+  },
+  {
+    "name": "yangwang825/sick",
+    "config": "default",
+    "configs": [
+      "default"
+    ],
+    "ok": true,
+    "rows": {
+      "train": 4439,
+      "validation": 495,
+      "test": 4906
+    },
+    "columns": [
+      "label",
+      "text1",
+      "text2"
+    ],
+    "licence": "non declaree",
+    "label_field": "label",
+    "label_space": "Value('int64')",
+    "why": "SICK, entailment half: the polarity label"
+  },
+  {
+    "name": "mteb/sickr-sts",
+    "config": "default",
+    "configs": [
+      "default"
+    ],
+    "ok": true,
+    "rows": {
+      "test": 9927
+    },
+    "columns": [
+      "score",
+      "sentence1",
+      "sentence2"
+    ],
+    "licence": "non declaree",
+    "label_field": null,
+    "why": "SICK, relatedness half: the continuous score, to join on the pair"
+  },
+  {
+    "name": "tasksource/monli",
+    "config": "default",
+    "configs": [
+      "default"
+    ],
+    "ok": true,
+    "rows": {
+      "train": 1002,
+      "test": 200
+    },
+    "columns": [
+      "depth",
+      "gold_label",
+      "sentence1",
+      "sentence1_lex",
+      "sentence2",
+      "sentence2_lex"
+    ],
+    "licence": "non declaree",
+    "label_field": "gold_label",
+    "label_space": "Value('string')",
+    "why": "downward monotonicity under negation"
+  },
+  {
+    "name": "joey234/nan-nli",
+    "config": "default",
+    "configs": [
+      "default"
+    ],
+    "ok": true,
+    "rows": {
+      "train": 258
+    },
+    "columns": [
+      "Clause or sub-clause deletion",
+      "Comparative quantifier change",
+      "Construction",
+      "Construction Subtype",
+      "Focus particle change",
+      "H-Analytic",
+      "H-Clausal",
+      "H-Meta-linguistic",
+      "H-Non-verbal",
+      "H-Ordinary",
+      "H-Sub-clausal",
+      "H-Synthetic",
+      "H-Verbal",
+      "Indefinite quantifier change",
+      "Lexical change",
+      "Negator addition or deletion",
+      "Negator position change",
+      "Negator token change",
+      "Numerical quantifier change",
+      "P-Analytic",
+      "P-Clausal",
+      "P-Meta-linguistic",
+      "P-Non-verbal",
+      "P-Ordinary",
+      "P-Sub-clausal",
+      "P-Synthetic",
+      "P-Verbal",
+      "Quantification",
+      "Syntactical changes",
+      "Unnamed: 13",
+      "Unnamed: 22",
+      "hypothesis",
+      "label",
+      "premise"
+    ],
+    "licence": "non declaree",
+    "label_field": "label",
+    "label_space": "Value('string')",
+    "why": "sub-clausal negation, targeted and small"
+  },
+  {
+    "name": "lasha-nlp/CONDAQA",
+    "config": "default",
+    "configs": [
+      "default"
+    ],
+    "ok": true,
+    "rows": {
+      "train": 5832,
+      "validation": 1110,
+      "test": 7240
+    },
+    "columns": [
+      "PassageEditID",
+      "PassageID",
+      "QuestionID",
+      "SampleID",
+      "label",
+      "original cue",
+      "original passage",
+      "original sentence",
+      "sentence1",
+      "sentence2"
+    ],
+    "licence": "non declaree",
+    "label_field": "label",
+    "label_space": "Value('string')",
+    "why": "negation scope in reading comprehension"
+  },
+  {
+    "name": "sentence-transformers/stsb",
+    "config": "default",
+    "configs": [
+      "default"
+    ],
+    "ok": true,
+    "rows": {
+      "train": 5749,
+      "validation": 1500,
+      "test": 1379
+    },
+    "columns": [
+      "score",
+      "sentence1",
+      "sentence2"
+    ],
+    "licence": "non declaree",
+    "label_field": null,
+    "why": "continuous relatedness, to calibrate the magnitude head against"
+  }
+]
