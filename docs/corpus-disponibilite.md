@@ -39,7 +39,7 @@ s'est arrete plutot que d'en inventer une, comme demande.
 
 L'article decrit des scores de jury LLM sur environ 1040 paires et un pilote humain sur 80
 paires. Ni l'un ni l'autre n'est publie item par item. Consequence directe pour
-l'hypothese H3 du `PRODUIT.md` : **le point d'ancrage des 60 phrases partagees avec
+l'hypothese H3 du cadrage produit de la v2 (non publie ici) : **le point d'ancrage des 60 phrases partagees avec
 SimpEval2022 n'est pas mobilisable.**
 
 ### PLABA : le corpus parallele n'a pas de jugement, les jugements sont derriere un 401
@@ -83,7 +83,7 @@ tiendra pas telle quelle pour les corpus ajoutes.
 
 **A trancher avec David avant la publication.**
 
-## Consequence sur la cible du PRODUIT.md
+## Consequence sur la cible du cadrage produit de la v2
 
 La cible etait "au moins 8000 paires portant un jugement humain". On atteint **5398**.
 

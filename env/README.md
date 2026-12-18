@@ -75,12 +75,7 @@ Elle refuse de passer si l'une de ces conditions manque :
 
 ## Ce qui change quand renard rebouge
 
-Ne pas reecrire ce fichier de tete. Relancer la sonde :
-
-```
-PYTHONPATH=src python src/diagnostics/probe_training_host.py --host renard --gpu 1 \
-    --json-out results/host-renard.json --markdown-out docs/serveur-releve-renard.md
-```
+Ne pas reecrire ce fichier de tete : relever de nouveau la capacite de calcul de la carte (la sonde de l'hote n'est pas incluse dans cette release).
 
 Si la capacite de calcul passe au-dessus de 7.0, `torch.compile` redevient possible et ce
 tableau est a refaire. Si elle passe au-dessus de 8.0, le `bf16` aussi, et le canal `cu126`

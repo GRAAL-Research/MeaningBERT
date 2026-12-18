@@ -75,14 +75,14 @@ A comparer au sweep :
 | deberta-v3-large (434 M) | **0,802** |
 
 **Les modeles saturent le plafond.** 0,802 contre une borne de 0,826 : ils en atteignent
-97 %. C'est l'explication du fait le plus etrange du sweep, note dans `PRODUIT.md` et dans
+97 %. C'est l'explication du fait le plus etrange du sweep, note dans le cadrage produit de la v2 (non publie ici) et dans
 `docs/H1-diagnostic-calibration.md` : le Pearson ne bouge pas de 44 M a 900 M de
 parametres. Il ne bouge pas parce qu'il n'y a plus rien a apprendre. Ce n'etait pas une
 limite de modele, c'etait un plafond de bruit d'etiquetage.
 
 ## Consequence sur la cible de la v2
 
-`PRODUIT.md` vise **Pearson >= 0,914**, equivalent de RMSE < 15. Sur le corpus actuel,
+Le cadrage produit de la v2 vise **Pearson >= 0,914**, equivalent de RMSE < 15. Sur le corpus actuel,
 cette cible est **inatteignable a n'importe quelle taille de modele et avec n'importe quel
 volume de corpus ajoute**, puisque le plafond est a 0,826.
 
