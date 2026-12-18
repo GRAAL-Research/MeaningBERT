@@ -38,7 +38,7 @@
 % \autoref pour deux cibles : le lien couvre le nom au pluriel et le premier numero, comme \autoref.
 \newcommand{\autorefpair}[3]{\hyperref[#2]{#1~\ref*{#2}} and~\hyperref[#3]{\ref*{#3}}}
 
-\title{Unrelated Is Not Opposed:\\A Signed Scale for Meaning Preservation\thanks{Code, results and data builders: \url{https://github.com/GRAAL-Research/MeaningBERT}.}}
+\title{Unrelated Is Not Opposed:\\A Signed Scale for Meaning Preservation}
 
 \author{David Beauchemin \and Richard Khoury \\
   Department of Computer Science and Software Engineering, Universit\'{e} Laval \\
@@ -71,7 +71,7 @@ This covers explicit negations such as this pair, as well as contrary events suc
 
 We therefore propose a signed scale on $[-100, 100]$, on which $100$ denotes identical meanings, $0$ is unrelated sentences, and negative values are related sentences that assert opposite facts.
 We obtain it by composing the score of a similarity metric with a separately trained polarity head.
-Our contributions are:
+Our contributions are:\footnote{Code, results and data builders are released at \url{https://github.com/GRAAL-Research/MeaningBERT}.}
 
 \begin{enumerate}[nosep,leftmargin=*]
 \item A meaning preservation metric on a signed scale that distinguishes opposed meaning from unrelated meaning (\autorefpair{Sections}{sec:scale}{sec:composition}).

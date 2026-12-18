@@ -20,7 +20,13 @@ WEIGHT = 0.5  # poids de la probabilite dans la moyenne ponderee de type MENLI, 
 
 
 def load(path):
-    return np.array(json.load(open(path))["p_contradiction"])
+    with open(path, encoding="utf-8") as handle:
+        return np.array(json.load(handle)["p_contradiction"])
+
+
+def cell(arr, col):
+    """Mean with the standard deviation as a LaTeX subscript, thousands separated by ``{,}``."""
+    return f"{arr[:, col].mean():,.2f}$_{{\\pm {arr[:, col].std():.2f}}}$".replace(",", "{,}")
 
 
 def accepted(score, truth):
@@ -39,7 +45,8 @@ def combinations(magnitude, p):
 
 
 def main():
-    shelf = json.load(open(os.path.join(V3, "pairs-zs-test.json")))
+    with open(os.path.join(V3, "pairs-zs-test.json"), encoding="utf-8") as handle:
+        shelf = json.load(handle)
     magnitude = np.array(shelf["magnitude"])
     truth = np.array(shelf["truth"])
     p_shelf = np.array(shelf["p_contradiction"])
@@ -76,14 +83,15 @@ def main():
         for p in heads:
             for key, score in combinations(magnitude, p).items():
                 results[key].append(accepted(score, truth)[:2])
-        for key in names:
+        for key, name in names.items():
             arr = np.array(results[key], dtype=float)
-            cell = lambda col: f"{arr[:, col].mean():,.2f}$_{{\\pm {arr[:, col].std():.2f}}}$".replace(",", "{,}")
-            lines.append(rf"\quad {names[key]} & {cell(0)} & {cell(1)} \\")
+            lines.append(rf"\quad {name} & {cell(arr, 0)} & {cell(arr, 1)} \\")
     lines += [
         r"\bottomrule",
         r"\end{tabular}",
-        r"\caption{Pairs accepted per gold class at a fixed share of entailments kept, 1{,}382 of 1{,}404 ($98.43\%$), SICK test half (712 contradictions, 2{,}000 neutral). Ours: mean with standard deviation as subscript over ten heads.}",
+        r"\caption{Pairs accepted per gold class at a fixed share of entailments kept, 1{,}382 of 1{,}404 ($98.43\%$), "
+        r"SICK test half (712 contradictions, 2{,}000 neutral). "
+        r"Ours: mean with standard deviation as subscript over ten heads.}",
         r"\label{tab:matched}",
         r"\end{table}",
     ]
