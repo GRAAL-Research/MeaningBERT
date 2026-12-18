@@ -43,7 +43,7 @@ opposite), and neither is retrained for the composition.
 | Scorer for users | `transformers` directly | `src/meaningbert/scorer.py` (`MeaningBERTScorer`) | `compose` in `src/diagnostics/composition.py` |
 | Results | `results/sweep_summary.csv`, `results/RESULTATS.md` | `results/v2-runs/`, `results/grid/` | [`results/v3/`](results/v3): one JSON per cell, every number of the paper |
 | Corpora | CSMD, [`davebulaval/CSMD`](https://huggingface.co/datasets/davebulaval/CSMD) | merged magnitude corpus (rebuilt by the loaders) | polarity corpus, rebuilt by `build_polarity_corpus.py`; the built folders under `datastore/` are not versioned |
-| Model weights | DVC pointer `datastore/V1.dvc` and the hub | `datastore/V2.dvc` and the hub | `datastore/V3.dvc`; polarity heads are not distributed, train them with `train_polarity.py` |
+| Model weights | DVC pointer `datastore/V1.dvc` and the hub | `datastore/V2.dvc` and the hub | `datastore/V3.dvc`; polarity head (AUG+LEX, seed 42) at [`davebulaval/MeaningBERT-polarity`](https://huggingface.co/davebulaval/MeaningBERT-polarity), other seeds via `train_polarity.py` |
 | Decision notes | none | `docs/H1-*`, `docs/H5-*`, `docs/H6-*`, `docs/corpus-*` | [`docs/v3-echelle-signee.md`](docs/v3-echelle-signee.md) |
 
 `results/` at its root keeps the v1 and v2 summaries; everything produced for the v3 paper is under `results/v3/`, and the
