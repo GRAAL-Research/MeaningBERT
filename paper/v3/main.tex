@@ -387,7 +387,6 @@ With the off-the-shelf head (\autoref{an:zeroshot}), $97.61\%$ of contradictions
 \subsection{What the Contradiction Probability Buys at the Decision Point}
 
 Two findings come out of this comparison: at an equal share of entailments kept, the reduction in accepted contradictions comes from the contradiction probability and not from the sign, and an off-the-shelf inference model accepts fewer contradictions than our fine-tuned heads.
-We first give the fixed-threshold view, then the matched-retention comparison that supports both.
 
 \autoref{tab:decision} gives, at three acceptance thresholds, the share of accepted pairs that are contradictions and the share of entailments kept.
 At a threshold of $50$, $14.10\%$ of the pairs the similarity metric accepts are contradictions, against $2.03 \pm 0.09\%$ for \textsc{raw}, $1.42 \pm 0.18\%$ for \textsc{lex} and $1.26 \pm 0.11\%$ for \textsc{aug+lex}, \chg{with non-overlapping bootstrap intervals,} and $2.30\%$ for the lookup.
@@ -399,13 +398,10 @@ The off-the-shelf head accepts $0.15\%$ of contradictions for $96.72\%$ of entai
 \chg{The reduction thus comes from the contradiction probability and not from the sign, which carries the direction that the other weightings leave out.}
 \chg{The off-the-shelf head accepts fewer contradictions than our heads in every row, so at this decision point fine-tuning buys no gain and its value lies in the three-class task (}\autoref{sec:results}\chg{).}
 
-The three weightings give different scores to the same pair, which the counts hide.
-Take two SICK test pairs scored with the \textsc{raw} head: the negation ``A woman is not boiling shrimps'' and ``A woman is boiling shrimps'', with a similarity of $61.10$ and a contradiction probability above $0.99$, and the unrelated ``A man is frying a tortilla'' and ``Nobody is performing a card trick'', with a similarity of $0.00$ and a probability below $0.01$.
-The signed product scores them $-60.82$ and $0.00$: the contradiction falls about as far below zero as its similarity is above, and the unrelated pair stays at zero.
-The non-negative weighting gives $0.14$ and $0.00$, so it cannot tell the contradiction from the unrelated pair.
-The MENLI-style average, rescaled to $[0, 100]$, gives $30.66$ and $49.95$: both stay positive, and the unrelated pair scores above the contradiction.
-The three accept about as many contradictions at an equal share of entailments kept, as \autoref{tab:matched} shows, but only the product keeps unrelated at zero and puts opposition below it.
-Our average uses $1 - p_{\mathrm{contra}}$ in place of the entailment-minus-contradiction difference of MENLI, because these heads output only $p_{\mathrm{contra}}$, so the example illustrates the form of the combination and not MENLI itself.
+Two SICK test pairs show what the counts hide, scored with the \textsc{raw} head: ``A woman is not boiling shrimps'' against ``A woman is boiling shrimps'' (similarity $61.10$, contradiction probability above $0.99$) and the unrelated ``A man is frying a tortilla'' against ``Nobody is performing a card trick'' ($0.00$, below $0.01$).
+The signed product scores them $-60.82$ and $0.00$, the non-negative weighting $0.14$ and $0.00$, and the MENLI-style average, rescaled to $[0, 100]$, $30.66$ and $49.95$.
+Only the product puts the contradiction below zero and keeps the unrelated pair at zero, whereas the average ranks the unrelated pair above the contradiction.
+Our average uses $1 - p_{\mathrm{contra}}$ in place of the entailment-minus-contradiction difference of MENLI, since these heads output only $p_{\mathrm{contra}}$, so the example illustrates the form of the combination and not MENLI itself.
 
 \input{table_matched}
 On simplification output, where contradictions are rare, the sign selects the pairs humans rated worst (\autoref{an:simplification}).
@@ -418,7 +414,7 @@ The polarity head is learnable on a stratified, leakage-controlled inference cor
 Composed with an existing metric, the signed score places $83.88\%$ of SICK contradictions below zero, where the similarity metric alone places none, \chg{and, at a threshold of} \chgm{$50$}\chg{, lowers the share of contradictions among accepted pairs from} \chgm{$14.10\%$} \chg{to} \chgm{$2.03\%$} \chg{while keeping almost every entailment, a reduction that comes from the contradiction probability and not from the sign.}
 One-word edits show what a word list cannot do: a head trained with generated antonym contradictions places $73.94\%$ of unseen antonyms below zero, against $11.22\%$ without them and none for a negation lookup.
 Combined with the generated identical and unrelated pairs, it keeps the ends of the scale and \chg{lowers that share to} \chgm{$1.26\%$}, at a cost of $0.21$ points of macro-F\textsubscript{1} and of correlation with relatedness.
-At an equal share of entailments kept, the contradictions accepted fall from $313$ to $33.20$ with this head, and an off-the-shelf inference model accepts fewer, $20$, so fine-tuning does not reduce the contradictions accepted at that decision point, and its gains lie in the three-class task and in antonym detection.
+At an equal share of entailments kept, the contradictions accepted fall from $313$ to $33.20$ with this head and to $20$ with an off-the-shelf inference model, so fine-tuning does not reduce them at that decision point.
 
 \section*{Limitations}
 

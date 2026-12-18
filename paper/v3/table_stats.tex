@@ -1,5 +1,6 @@
-\begin{table*}[t]
+\begin{table}[t]
 \centering\small
+\setlength{\tabcolsep}{3pt}\resizebox{\columnwidth}{!}{%
 \begin{tabular}{l cc cc}
 \toprule
  & \multicolumn{2}{c}{Macro-F\textsubscript{1}} & \multicolumn{2}{c}{Sanity suites} \\
@@ -14,7 +15,7 @@ Encoder & $\Delta$ (pp) & $d$ & $\Delta$ (pp) & $d$ \\
 \texttt{RoBERTa-base\textsubscript{STS-B}} & +0.31$_{\pm 0.06}$ & +2.22 & +19.98$_{\pm 0.11}$ & +81.07 \\
 \texttt{BERT-base} & +0.73$_{\pm 0.15}$ & +2.22 & +18.94$_{\pm 0.21}$ & +40.87 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{\textsc{aug} minus \textsc{raw}, in points, with the standard error of the difference as subscript and Cohen's $d$ (Welch, ten random seeds). $\dagger$: not significant at $p<0.05$.}
 \label{tab:stats}
-\end{table*}
+\end{table}

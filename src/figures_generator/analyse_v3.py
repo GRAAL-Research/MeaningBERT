@@ -247,8 +247,9 @@ def main_table(cells) -> str:
 def suites_table(cells) -> str:
     """The three generated families separately, read off the sanity confusion matrix."""
     lines = [
-        r"\begin{table*}[t]",
+        r"\begin{table}[t]",
         r"\centering\small",
+        r"\setlength{\tabcolsep}{3pt}\resizebox{\columnwidth}{!}{%",
         r"\begin{tabular}{l l ccc}",
         r"\toprule",
         r"Encoder & & Identical & Unrelated & Mirrored \\",
@@ -264,12 +265,12 @@ def suites_table(cells) -> str:
             lines.append(" & ".join(row) + r" \\")
     lines += [
         r"\bottomrule",
-        r"\end{tabular}",
+        r"\end{tabular}}",
         r"\caption{Accuracy on each sanity suite, in percent, over ten random seeds, for three encoders. "
         r"Expected class: entailment for identical pairs, neutral for unrelated pairs, contradiction for "
         r"mirrored pairs.}",
         r"\label{tab:suites}",
-        r"\end{table*}",
+        r"\end{table}",
     ]
     return "\n".join(lines)
 
@@ -281,8 +282,9 @@ def stats_table(cells) -> str:
     the metric that moved would leave the reader to take "nothing changed" on trust.
     """
     lines = [
-        r"\begin{table*}[t]",
+        r"\begin{table}[t]",
         r"\centering\small",
+        r"\setlength{\tabcolsep}{3pt}\resizebox{\columnwidth}{!}{%",
         r"\begin{tabular}{l cc cc}",
         r"\toprule",
         r" & \multicolumn{2}{c}{Macro-F\textsubscript{1}} & \multicolumn{2}{c}{Sanity suites} \\",
@@ -305,11 +307,11 @@ def stats_table(cells) -> str:
         )
     lines += [
         r"\bottomrule",
-        r"\end{tabular}",
+        r"\end{tabular}}",
         r"\caption{\textsc{aug} minus \textsc{raw}, in points, with the standard error of the difference as subscript "
         r"and Cohen's $d$ (Welch, ten random seeds). $\dagger$: not significant at $p<0.05$.}",
         r"\label{tab:stats}",
-        r"\end{table*}",
+        r"\end{table}",
     ]
     return "\n".join(lines)
 
