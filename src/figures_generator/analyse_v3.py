@@ -249,7 +249,6 @@ def suites_table(cells) -> str:
     lines = [
         r"\begin{table*}[t]",
         r"\centering\small",
-
         r"\begin{tabular}{l l ccc}",
         r"\toprule",
         r"Encoder & & Identical & Unrelated & Mirrored \\",
@@ -284,7 +283,6 @@ def stats_table(cells) -> str:
     lines = [
         r"\begin{table*}[t]",
         r"\centering\small",
-
         r"\begin{tabular}{l cc cc}",
         r"\toprule",
         r" & \multicolumn{2}{c}{Macro-F\textsubscript{1}} & \multicolumn{2}{c}{Sanity suites} \\",

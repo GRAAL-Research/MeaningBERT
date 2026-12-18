@@ -45,8 +45,14 @@ def main():
     p_shelf = np.array(shelf["p_contradiction"])
     tuned = {
         "RAW": [load(os.path.join(V3, "pairs-nli-test.json"))]
-        + [load(f) for f in sorted(glob.glob(os.path.join(V3, "seeds-composition", "pairs-seed*.json"))) if "seed42" not in f],
-        "AUG+LEX": [load(f) for f in sorted(glob.glob(os.path.join(V3, "seeds-composition", "pairs-fulllex-seed*.json")))],
+        + [
+            load(f)
+            for f in sorted(glob.glob(os.path.join(V3, "seeds-composition", "pairs-seed*.json")))
+            if "seed42" not in f
+        ],
+        "AUG+LEX": [
+            load(f) for f in sorted(glob.glob(os.path.join(V3, "seeds-composition", "pairs-fulllex-seed*.json")))
+        ],
     }
     base = accepted(magnitude, truth)
     names = {"signed": "Signed product", "nonneg": r"Non-negative, $m(1-p)$", "menli": "MENLI-style average"}
