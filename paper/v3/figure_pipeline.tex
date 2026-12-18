@@ -1,0 +1,30 @@
+% Figure ecrite a la main : les chiffres viennent des memes mesures que le tableau 1.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw=black!35, line width=0.3pt, rounded corners=1pt,
+              inner xsep=4pt, inner ysep=3pt, align=center},
+  head/.style={box, fill=black!3},
+  flow/.style={-{Stealth[length=4pt]}, draw=black!45, line width=0.4pt},
+]
+\node[box, text width=5.9cm] (pair)
+  {\chg{``The price of gas rose this week''} \quad\textbar\quad \chg{``The price of gas fell this week''}};
+
+\node[head, below left=0.7cm and -1.75cm of pair] (mag)
+  {magnitude head\\\chgm{$m = 76.42$}};
+\node[head, below right=0.7cm and -1.75cm of pair] (pol)
+  {polarity head\\\chgm{$p_{\mathrm{contra}} = 0.997$}};
+
+\node[box, below=2.05cm of pair, text width=5.9cm] (out)
+  {$s = m \times (1 - 2\,p_{\mathrm{contra}}) =$ \chgm{$-75.96$}};
+
+\draw[flow] (pair) -- (mag);
+\draw[flow] (pair) -- (pol);
+\draw[flow] (mag) -- (out);
+\draw[flow] (pol) -- (out);
+
+\end{tikzpicture}
+\caption{One pair, end to end. The two heads are read independently and \autoref{eq:compose} turns a middling positive score into a negative one.}
+\label{fig:pipeline}
+\end{figure}

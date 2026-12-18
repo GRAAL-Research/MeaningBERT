@@ -1,0 +1,25 @@
+% Genere par src/figures_generator/matched_retention.py. Ne pas editer a la main.
+\begin{table}[t]
+\centering\small
+\begin{tabular}{l cc}
+\toprule
+Combination & Contra. & Neutral \\
+\midrule
+Magnitude alone & 313 & 1{,}133 \\
+\multicolumn{3}{l}{\emph{Off-the-shelf head}} \\
+\quad Signed product & 20 & 1{,}107 \\
+\quad Non-negative, $m(1-p)$ & 19 & 954 \\
+\quad MENLI-style average & 16 & 939 \\
+\multicolumn{3}{l}{\emph{Ours, \textsc{raw}}} \\
+\quad Signed product & 59.70$_{\pm 3.95}$ & 1{,}294.50$_{\pm 70.63}$ \\
+\quad Non-negative, $m(1-p)$ & 60.60$_{\pm 3.88}$ & 1{,}199.30$_{\pm 47.05}$ \\
+\quad MENLI-style average & 58.40$_{\pm 4.08}$ & 1{,}235.00$_{\pm 66.63}$ \\
+\multicolumn{3}{l}{\emph{Ours, \textsc{aug+lex}}} \\
+\quad Signed product & 33.20$_{\pm 3.68}$ & 1{,}175.70$_{\pm 46.08}$ \\
+\quad Non-negative, $m(1-p)$ & 35.90$_{\pm 3.45}$ & 1{,}122.00$_{\pm 14.62}$ \\
+\quad MENLI-style average & 32.50$_{\pm 3.69}$ & 1{,}144.80$_{\pm 35.82}$ \\
+\bottomrule
+\end{tabular}
+\caption{Pairs accepted per gold class at a fixed share of entailments kept, 1{,}382 of 1{,}404 ($98.43\%$), SICK test half (712 contradictions, 2{,}000 neutral). Ours: mean with standard deviation as subscript over ten heads.}
+\label{tab:matched}
+\end{table}

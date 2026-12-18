@@ -27,7 +27,9 @@ htmlcov/
 coverage.xml
 
 # Model artifacts
-meaningbert
+# La regle nue "meaningbert" excluait src/meaningbert/, le module que le README
+# dit d'importer. Elle visait un dossier de sortie a la racine, pas le paquet.
+/meaningbert/
 *.ckpt
 mlruns/
 
@@ -40,3 +42,28 @@ Thumbs.db
 
 # Docs
 docs/_build/
+datastore/raw/
+results/figures/
+results/tables/
+results/*.html
+archives/
+
+# Journaux et auxiliaires : regeneres par la compilation ou par les runs, jamais
+# versionnes. Les resultats eux-memes sont les .json, qui restent suivis.
+*.log
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+# Artefacts de runs wandb : wandb les garde cote serveur, les versionner ici
+# ajoutait quarante fichiers binaires que personne ne relit.
+wandb/
+
+# Caches d'outils
+.ruff_cache/
+.deepeval/

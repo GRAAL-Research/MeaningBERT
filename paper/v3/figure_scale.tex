@@ -1,0 +1,44 @@
+% Figure de l'echelle signee : cinq zones de largeur egale et cinq paires avec << The price of gas rose this week >>.
+\definecolor{scalepos}{HTML}{0072B2}
+\definecolor{scaleneg}{HTML}{D55E00}
+\definecolor{scalemid}{HTML}{999999}
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=0.068cm, y=1cm, font=\scriptsize]
+  % palette symetrique : meme intensite de part et d'autre de zero
+  \fill[scaleneg!60] (-100,0) rectangle (-60,0.32);
+  \fill[scaleneg!25] (-60,0) rectangle (-20,0.32);
+  \fill[scalemid!25] (-20,0) rectangle (20,0.32);
+  \fill[scalepos!25] (20,0) rectangle (60,0.32);
+  \fill[scalepos!60] (60,0) rectangle (100,0.32);
+  \begin{scope}[every node/.style={above, align=center, font=\scriptsize}]
+    \node at (-80,0.32) {contradiction\\(negation,\\antonym)};
+    \node at (-40,0.32) {partial\\disagreement};
+    \node at (0,0.32) {unrelated};
+    \node at (40,0.32) {partial\\overlap};
+    \node at (80,0.32) {paraphrase,\\identical};
+  \end{scope}
+  \draw (-100,0) -- (100,0);
+  % traits reliant chaque point a son etiquette, traces avant les graduations
+  \draw[black!40, line width=0.3pt] (-100,0.16) -- (-100,-0.62);
+  \draw[black!40, line width=0.3pt] (45,0.16) -- (45,-0.62);
+  \draw[black!40, line width=0.3pt] (0,0.16) -- (0,-1.04);
+  \draw[black!40, line width=0.3pt] (100,0.16) -- (100,-1.44);
+  \foreach \v in {-100,-60,-20,20,60,100} {
+    \draw (\v,0) -- (\v,-0.08);
+    \node[below, fill=white, inner sep=1pt] at (\v,-0.08) {$\v$};
+  }
+  % paires construites sur << The price of gas rose this week >>
+  \foreach \v in {100, 45, 0, -100} {
+    \fill (\v,0.16) circle (1.4pt);
+  }
+  \begin{scope}[every node/.style={font=\scriptsize\itshape, inner sep=1pt}]
+    \node[right, anchor=north west] at (-100,-0.62) {The price of gas fell this week};
+    \node[anchor=north] at (45,-0.62) {The price of oil rose this week};
+    \node[anchor=north] at (0,-1.04) {The meeting is at three};
+    \node[anchor=north east] at (100,-1.44) {Gas prices went up this week};
+  \end{scope}
+\end{tikzpicture}
+\caption{The signed scale. Zones and dot positions are illustrative, not measured scores. Dots: pairs formed with ``The price of gas rose this week''.}
+\label{fig:scale}
+\end{figure*}
