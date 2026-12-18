@@ -266,7 +266,7 @@ def render(runs: list[RunResult]) -> str:
             f"  {best.arch} / {best.variant}",
             f"  Pearson {best.pearson:.3f}   identiques>95 {best.identical_ratio_95:.1f} %   "
             f"non reliees<5 {best.unrelated_ratio_5:.1f} %   RMSE {best.rmse:.2f}",
-            "  cible PRODUIT.md : Pearson >= 0,914, RMSE < 15",
+            "  cible the v2 product brief : Pearson >= 0,914, RMSE < 15",
             f"  plancher de RMSE a cette correlation : {best.rmse_floor:.2f}",
         ]
     return "\n".join(lines)

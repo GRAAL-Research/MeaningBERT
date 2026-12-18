@@ -69,7 +69,7 @@ et `unrelated`.
 1. **Le Pearson de 0,78 a 0,80 du sweep est optimiste.** Il est mesure sur un test dont
    91 % des phrases sources etaient dans l'entrainement. La performance hors echantillon
    reelle est inconnue, et necessairement inferieure.
-2. **La cible de la v2 doit etre re-etalonnee.** `PRODUIT.md` vise Pearson >= 0,914 pour
+2. **La cible de la v2 doit etre re-etalonnee.** the v2 product brief vise Pearson >= 0,914 pour
    descendre sous RMSE 15. Cette cible se compare a une ligne de base de 0,80 qui est
    elle-meme gonflee. **Il faut re-mesurer la ligne de base sur un decoupage propre avant
    de pouvoir juger l'apport des nouveaux corpus.** Sans ca, on ne saura pas distinguer un

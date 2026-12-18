@@ -55,7 +55,7 @@ Les deux vont dans des sens opposes parce que la distribution des scores predits
 deplace vers le haut sur le rang d (moyenne predite 80 contre 60 sur le rang c).
 Il faudra trancher au sens de l'objectif, pas d'une metrique seule.
 
-## 4. Ecart a la cible de PRODUIT.md
+## 4. Ecart a la cible de the v2 product brief
 
 Cible : Pearson >= 0,914 et RMSE < 15.
 Meilleur Pearson legitime a ce jour : 0,843 (`deberta-v3-large` / c_none).

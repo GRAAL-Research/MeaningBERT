@@ -63,7 +63,7 @@ GRID_VARIANTS = ["c_none", "c_full", "d_none", "d_full"]
 #: by head must know about it or it raises on a missing palette key.
 HEAD_ORDER = ["linear", "sigmoid", "clamped"]
 
-#: Targets of PRODUIT.md, drawn on every figure that carries the metric they bound.
+#: Targets of the v2 product brief, drawn on every figure that carries the metric they bound.
 TARGET_PEARSON = 0.914
 TARGET_RMSE = 15.0
 
@@ -346,7 +346,9 @@ def figure_objective_plane(frame: pd.DataFrame, path: str) -> Optional[str]:
     ax.axhline(95, color="#4a7a4a", linestyle=":", linewidth=1.2)
     ax.text(usable["pearson"].min(), 95.6, "95 % of identical pairs above 95", color="#4a7a4a", fontsize=8)
     ax.axvline(TARGET_PEARSON, color="#a03030", linestyle="--", linewidth=1.1)
-    ax.text(TARGET_PEARSON - 0.002, 4, "PRODUIT.md target", color="#a03030", fontsize=8, rotation=90, ha="right")
+    ax.text(
+        TARGET_PEARSON - 0.002, 4, "the v2 product brief target", color="#a03030", fontsize=8, rotation=90, ha="right"
+    )
     ax.set_xlabel("Pearson $r$ on the test set")
     ax.set_ylabel("Identical pairs scored above 95 (%)")
     ax.set_title("Where each run sits in the objective plane")
@@ -758,7 +760,7 @@ def html_report(frame: pd.DataFrame, figures_dir: str, path: str, done: int, tot
             "Chaque run place selon ses deux dimensions les plus contraignantes.",
             "<b>Comment lire.</b> L'objectif est un PRODUIT de trois termes, donc un run peut etre a "
             "droite, tres correle, et rester inutilisable parce qu'il est en bas. La ligne verticale "
-            "rouge est la cible de correlation de PRODUIT.md, la ligne horizontale le seuil du test "
+            "rouge est la cible de correlation de the v2 product brief, la ligne horizontale le seuil du test "
             "de bon sens. La zone utile est le coin superieur droit, et personne n'y est encore.",
             _svg(os.path.join(figures_dir, "v2-plan-objectif.pdf")),
             "",

@@ -52,7 +52,7 @@ def test_matches_the_closed_form_on_the_observed_sweep_value():
 
 
 def test_the_documented_v2_target_needs_the_documented_correlation():
-    """PRODUIT.md targets RMSE < 15, which the closed form puts at Pearson 0.914."""
+    """the v2 product brief targets RMSE < 15, which the closed form puts at Pearson 0.914."""
     assert optimal_affine_rmse(37.01, 0.914) == pytest.approx(15.0, abs=0.05)
 
 
